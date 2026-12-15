@@ -17,7 +17,7 @@ foreach ($item in @($key, $start, $desktop, "$env:LOCALAPPDATA\Programs\Flintstr
 }
 
 $id = [guid]::NewGuid().ToString('N')
-$target = Join-Path $root ".test-cache/Setup 测试 $id"
+$target = Join-Path $root ".test-cache/Setup 测试 ⚙ $id"
 $exe = Join-Path $target 'Flintstroke.exe'
 $uninstall = Join-Path $target 'unins000.exe'
 $marker = Join-Path $target 'unrelated.txt'
@@ -37,8 +37,12 @@ try {
         if (!(Test-Path -LiteralPath $start) -or (Test-Path -LiteralPath $desktop)) {
             throw 'Unexpected shortcuts.'
         }
-        $link = (New-Object -ComObject WScript.Shell).CreateShortcut($start)
-        if ($link.TargetPath -ne $exe) { throw 'Wrong Start menu shortcut target.' }
+        # WScript.Shell converts shortcut targets to the system ANSI code page.
+        # Read the Unicode path via the Windows Shell, including on English runners.
+        $shell = New-Object -ComObject Shell.Application
+        $programs = $shell.NameSpace((Split-Path $start -Parent))
+        $destination = $programs.ParseName((Split-Path $start -Leaf)).GetLink.Path
+        if ($destination -ne $exe) { throw "Expected shortcut to '$exe', got '$destination'." }
         if ($language -eq 'zhCN') { Set-Content -LiteralPath $marker -Value $id }
         Write-Output "Installed $version ($language). Uninstall entry and Start menu verified."
     }
