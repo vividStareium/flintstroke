@@ -1,6 +1,8 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { test, expect, launch, shots, profile } from './desktop'
+
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
 
 test('窗口、工作台、教程和训练区共用正式标志，查看数据时能读到英文名与版本', async () => {
   const { w, electron } = await launch(profile(), true)
@@ -12,7 +14,7 @@ test('窗口、工作台、教程和训练区共用正式标志，查看数据�
       title: BrowserWindow.getAllWindows()[0].getTitle(),
     }))
     console.log('App', info)
-    expect(info).toEqual({ name: '钻字取火', version: '0.2.1', title: '钻字取火 · Flintstroke' })
+    expect(info).toEqual({ name: '钻字取火', version, title: '钻字取火 · Flintstroke' })
     await expect(w).toHaveTitle(info.title)
     const capture = async (page: typeof w | ReturnType<typeof w.frameLocator>, name: string) => {
       for (const [width, height] of [
@@ -25,7 +27,7 @@ test('窗口、工作台、教程和训练区共用正式标志，查看数据�
         )
         const header = page.locator('header')
         await expect(header.locator('.brand')).toHaveText(info.name)
-        await expect(header.locator('.brand')).toHaveAttribute('title', '钻字取火 · Flintstroke 0.2.1')
+        await expect(header.locator('.brand')).toHaveAttribute('title', `钻字取火 · Flintstroke ${version}`)
         await expect(header.locator('.brand img')).toHaveJSProperty('complete', true)
         await w.waitForTimeout(200)
         const actual = await header.evaluate((h) => {
@@ -59,7 +61,7 @@ test('窗口、工作台、教程和训练区共用正式标志，查看数据�
     await t.locator('[data-act="exit"]').click()
     await capture(w, 'library')
     await w.locator('[data-do="go:data"]').click()
-    await expect(w.locator('.about small')).toHaveText('Flintstroke 0.2.1')
+    await expect(w.locator('.about small')).toHaveText(`Flintstroke ${version}`)
     await expect(w.locator('#preview')).toHaveText('请选择备份包或恢复前自动保存的 .bak 文件')
     await capture(w, 'data')
     await w.locator('[data-do="go:library"]').click()

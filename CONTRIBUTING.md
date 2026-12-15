@@ -1,6 +1,6 @@
 # Contributing to Flintstroke
 
-[简体中文指南](#中文贡献指南) · [English guide](README.md) · [中文使用说明](README.zh-CN.md) · [Русский](README.ru.md)
+[简体中文指南](#中文贡献指南) · [English guide](docs/guide/en.md) · [中文使用说明](docs/guide/zh-CN.md) · [Русский](docs/guide/ru.md)
 
 ## Local setup
 
@@ -11,9 +11,26 @@ npm.cmd ci
 .\node_modules\.bin\install-electron.cmd
 npm.cmd run check
 npm.cmd run e2e
+npm.cmd start
 ```
 
 `check` validates catalogs, checks TypeScript, runs unit tests and builds the two renderer entries. Desktop tests run the built app with isolated, disposable profiles. Two upgrade tests use historical local builds and skip when those folders are absent. To test a portable build, set `TYPETEST_EXE` to its absolute executable path. Clear that variable before returning to the development build.
+
+## Building Windows downloads
+
+Use PowerShell 7, x64 Node.js and [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads). Start in a clean checkout after `npm.cmd ci` and the Electron runtime installation above. Set `-CompilerPath` to the full path of `ISCC.exe` if it is outside your PATH.
+
+```powershell
+npm.cmd run package
+./scripts/installer.ps1
+./scripts/portable.ps1
+```
+
+The scripts write the application directory, installer, portable archive and SHA-256 files under `release/`. They refuse to overwrite an existing build. To build only the portable version, skip the installer step. To test a second directory after rebuilding the renderer, run `node scripts/package.mjs Flintstroke-local`.
+
+The default build is unsigned. To sign a new version, run the installer step with `-CertificateThumbprint` and a trusted code signing certificate in `CurrentUser\My` with access to its private key. Supply `-SignToolPath` if the Windows SDK's [SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool) is outside your PATH. This signs the launcher before archiving it, then signs the uninstaller and installer through Inno Setup. The process requests a SHA-256 timestamp and checks the signer. Keep certificates, keys and credentials out of the repository.
+
+Run `./scripts/test-installer.ps1` on a **disposable Windows account**. It installs twice in a unique directory, checks Start and uninstall registration, compares all application files, runs desktop tests and verifies removal. It refuses to replace an existing installation. [Windows CI](.github/workflows/checks.yml) uses a fresh runner and never publishes the downloads.
 
 ## Translating the interface
 
@@ -45,7 +62,7 @@ Formatting updates the catalog and its supporting files. Inspect the diff. The [
 2. Copy [the English catalogs](locales/en) into the matching directory. Translate each message, including native errors. Adjust plurals for the new locale. Russian, for example, uses `_one`, `_few`, `_many` and `_other`. The renderer embeds registered folders eagerly. The package includes the files used by the main process.
 3. When adding a feature catalog, create it in every language and add its English type to [i18next.d.ts](src/i18n/i18next.d.ts). The TypeScript check catches stale lookups.
 4. Review the [editor adapter](src/i18n/monaco.ts), fonts and text direction. For supported Monaco packs add a module in [editor-languages](src/i18n/editor-languages) named after your registered code. Follow [the Russian example](src/i18n/editor-languages/ru.ts). Unavailable editor packs use English.
-5. Add `README.<code>.md` using [the English guide](README.md) as a template. Preserve the guide start and end comments. The [packager](scripts/release-layout.mjs) extracts the user guide and the paragraph naming `Flintstroke.exe` for the portable folder. Keep the executable name fixed. Developer setup goes outside these comments.
+5. Add a short `README.<code>.md` homepage and a `docs/guide/<code>.md` [user guide](docs/guide/en.md). Include a launch paragraph naming `Flintstroke.exe`. The [packager](scripts/release-layout.mjs) converts the guide to plain text and copies the launch paragraph into the top-level README. Use simple headings, paragraphs and lists that read well offline.
 6. Exercise first launch and restart, a dirty draft, the tutorial, a completed run, History and a backup preview. Check 960 × 640, 1200 × 720 and 1440 × 900, keyboard focus, each feedback option and long labels. Use synthetic code and data for screenshots.
 
 ## Supporting a code language
@@ -70,6 +87,6 @@ Formatting updates the catalog and its supporting files. Inspect the diff. The [
 - 新增文案时在各语言的同名文件里增加键。英文按 `_one`、`_other` 区分单复数，中文只有 `_other`，俄语还会用到 `_few` 和 `_many`。在页面里调用 `tr('units.lines', { count })` 等带类型检查的键。新增功能文件时同步登记类型。
 - 加语言时在 [languages.json](locales/languages.json) 注册语言代码、自称、1 至 3 个字符的唯一短码和区域格式，复制英文目录再翻译。菜单和离线资源自动注册。检查复数、长文本与键盘操作。如有 Monaco 语言包，参照[俄语示例](src/i18n/editor-languages/ru.ts)接入。
 - 界面语言与代码语言分别注册。新增代码语言时，先看[语言注册表](electron/code-languages.json)，再接入离线 Monaco 语法和严格训练。测试导入、配对、缩进、回放、备份和练习交换。
-- 英文说明以 `README.md` 为准。其他界面语言添加 `README.<代码>.md`，保留用户说明的首尾注释和含 `Flintstroke.exe` 的启动段落。打包时自动生成根目录说明与对应语言的 `docs/<代码>/README.txt`。
+- 英文首页为 `README.md`。其他界面语言添加 `README.<代码>.md` 和 `docs/guide/<代码>.md`，手册中保留含 `Flintstroke.exe` 的启动段落。打包时自动生成根目录说明与对应语言的 `docs/<代码>/README.txt`。
 - 旧库里已有的值集中在 [schema-v1.ts](src/schema-v1.ts)。界面只在展示时翻译。切换语言不应改变计时、分数、自动选题结果、备份格式或用户代码。
 - 在 Windows 上按上面的命令安装、格式化和验证。改界面时用合成样例检查三档窗口尺寸，确认草稿、选区、撤销、回放时间点和教程步骤仍然可用。提交说明里写清测试结果。截图里避免出现本机路径、私人模板和真实按键记录。

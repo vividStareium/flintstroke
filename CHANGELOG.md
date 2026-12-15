@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 · Windows x64
+
+- Added a per-user Windows installer with a Start menu shortcut, optional desktop shortcut and a Windows uninstall entry. The portable ZIP remains available. Both editions use the same local training data.
+- Reworked the English, Simplified Chinese and Russian homepages. Each [user guide](docs/guide/en.md) now ships with both downloads and covers launch, updates, removal and backups.
+- Added installer checks, SHA-256 files and an opt-in Authenticode build step. The 0.2.2 downloads are unsigned.
+
 ## 0.2.1 · Windows x64
 
 - Fixed missing and duplicated delimiters in nested calls, subscripts and adjacent blocks. The ghost view keeps the active pair outlined, distinguishes remaining punctuation and makes room for four lines below the caret.

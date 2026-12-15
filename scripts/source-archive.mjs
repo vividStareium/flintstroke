@@ -2,11 +2,13 @@ import { createHash } from 'node:crypto'
 import { readFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { unzipSync, zipSync } from 'fflate'
+import { languages, pkg } from './release-layout.mjs'
 
 // Build a local source snapshot from the public project files. Internal planning,
 // desktop verification profiles and local release history stay in the workspace.
-const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const name = pkg.brandEnglish + '-' + pkg.version + '-source'
+const codes = Object.keys(languages)
+const homepages = codes.map((code) => (code === 'en' ? 'README.md' : 'README.' + code + '.md'))
 const files = [
   '.gitattributes',
   '.gitignore',
@@ -18,10 +20,9 @@ const files = [
   'playwright.config.ts',
   'tsconfig.json',
   'vite.config.ts',
-  'README.md',
+  ...homepages,
+  ...codes.map((code) => 'docs/guide/' + code + '.md'),
   'README.en.md',
-  'README.zh-CN.md',
-  'README.ru.md',
   'CHANGELOG.md',
   'CONTRIBUTING.md',
   'docs/flint-format.md',
@@ -29,6 +30,9 @@ const files = [
   'scripts/check-i18n.mjs',
   'scripts/export-icons.mjs',
   'scripts/portable.ps1',
+  'scripts/installer.ps1',
+  'scripts/test-installer.ps1',
+  'scripts/windows.iss',
   'scripts/package.mjs',
   'scripts/release-layout.mjs',
   'scripts/source-archive.mjs',
@@ -59,7 +63,16 @@ for (const file of files.sort()) {
 // Check relative links against the archive itself so a developer's extra local files cannot hide omissions.
 for (const [path, data] of Object.entries(entries)) {
   if (!path.endsWith('.md')) continue
-  for (const [, link] of data.toString('utf8').matchAll(/\]\(([^)]+)\)/g)) {
+  const markdown = data.toString('utf8')
+  if (homepages.includes(posix.relative(name, path))) {
+    const download =
+      `https://github.com/vividStareium/flintstroke/releases/download/v${pkg.version}/` +
+      `${pkg.brandEnglish}-${pkg.version}-win-x64`
+    for (const suffix of ['-setup.exe', '.zip']) {
+      if (!markdown.includes(download + suffix)) throw Error('Missing current download in ' + path)
+    }
+  }
+  for (const [, link] of markdown.matchAll(/(?:\]\(|(?:src|href)=")([^")]+)[")]/g)) {
     const dest = link.split('#')[0]
     if (!dest || /^https?:\/\//.test(dest)) continue
     const key = posix.join(posix.dirname(path), dest).replace(/\/$/, '')
