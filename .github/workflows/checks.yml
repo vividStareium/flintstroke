@@ -1,0 +1,39 @@
+name: Windows checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: .\node_modules\.bin\install-electron.cmd
+      - name: Check translation formatting
+        run: .\node_modules\.bin\prettier.cmd --check locales src/i18n scripts/check-i18n.mjs
+      - name: Validate catalogs, type-check, test and build
+        run: npm run check
+      - name: Exercise the desktop app in isolated profiles
+        run: npm run e2e
+      - name: Build the offline package
+        run: node scripts/package.mjs
+      - name: Exercise localization, sample runs and sharing in the packaged app
+        shell: pwsh
+        run: |
+          $apps = @(Get-ChildItem -Path 'release/*/Flintstroke.exe' -File)
+          if ($apps.Count -ne 1) { throw 'Expected one portable build' }
+          $env:TYPETEST_EXE = $apps[0].FullName
+          npm run e2e -- e2e/i18n.spec.ts e2e/studio.spec.ts e2e/import-text.spec.ts e2e/showcase.spec.ts
+      - name: Build and verify the portable archive
+        shell: pwsh
+        run: ./scripts/portable.ps1

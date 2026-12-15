@@ -1,0 +1,17 @@
+{
+  "zh-CN": {
+    "name": "简体中文",
+    "badge": "中",
+    "locale": "zh-CN"
+  },
+  "en": {
+    "name": "English",
+    "badge": "EN",
+    "locale": "en-US"
+  },
+  "ru": {
+    "name": "Русский",
+    "badge": "RU",
+    "locale": "ru-RU"
+  }
+}

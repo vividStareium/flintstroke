@@ -1,0 +1,52 @@
+{
+  "cpp": {
+    "label": "C++",
+    "extensions": ["cpp", "h", "hpp", "cc", "cxx", "hh", "hxx", "ino"],
+    "aliases": ["c++", "cc", "cxx", "hpp", "h"]
+  },
+  "c": {
+    "label": "C",
+    "extensions": ["c"],
+    "aliases": ["c"]
+  },
+  "python": {
+    "label": "Python",
+    "extensions": ["py", "pyw", "pyi"],
+    "aliases": ["py"]
+  },
+  "java": {
+    "label": "Java",
+    "extensions": ["java"],
+    "aliases": []
+  },
+  "javascript": {
+    "label": "JavaScript",
+    "extensions": ["js", "mjs", "cjs", "jsx"],
+    "aliases": ["js", "jsx"]
+  },
+  "typescript": {
+    "label": "TypeScript",
+    "extensions": ["ts", "mts", "cts", "tsx"],
+    "aliases": ["ts", "tsx"]
+  },
+  "go": {
+    "label": "Go",
+    "extensions": ["go"],
+    "aliases": ["golang"]
+  },
+  "rust": {
+    "label": "Rust",
+    "extensions": ["rs"],
+    "aliases": ["rs"]
+  },
+  "csharp": {
+    "label": "C#",
+    "extensions": ["cs", "csx"],
+    "aliases": ["cs", "c#"]
+  },
+  "plaintext": {
+    "label": "Text",
+    "extensions": ["txt"],
+    "aliases": ["text", "txt", "plain"]
+  }
+}

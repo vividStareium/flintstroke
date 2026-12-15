@@ -1,0 +1,37 @@
+{
+  "name": "flintstroke-desktop",
+  "productName": "钻字取火",
+  "brandEnglish": "Flintstroke",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "check:i18n": "node scripts/check-i18n.mjs && tsc --noEmit",
+    "check": "npm run check:i18n && npm test && vite build",
+    "format:i18n": "prettier --write locales src/i18n scripts/check-i18n.mjs tests/catalog-check.test.ts tests/language.test.ts tests/i18n.test.ts e2e/i18n.spec.ts",
+    "icons": "node scripts/export-icons.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "build": "npm run check:i18n && vite build",
+    "start": "electron .",
+    "test": "vitest run --dir tests",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "diff": "9.0.0",
+    "fflate": "0.8.4",
+    "jsonc-parser": "3.3.1",
+    "i18next": "27.2.12",
+    "monaco-editor": "0.58.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "electron": "45.7.0",
+    "prettier": "3.10.3",
+    "resedit": "3.1.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
+  }
+}

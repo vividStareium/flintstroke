@@ -1,0 +1,29 @@
+.data{grid-template-columns:1.12fr 1fr;padding:20px;gap:16px;overflow:auto;align-items:start}
+.data section{min-width:0;display:grid;gap:14px}
+.data .card{padding:16px 20px}
+.data h3{font-size:15px;margin-bottom:12px}
+.data h3.about{justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:16px;color:#fff}
+.data h3.about small{font:400 12px "Segoe UI",sans-serif;color:#929aa8}
+.data h3 small.green-text{color:var(--green)}
+.data label{display:flex;align-items:center;gap:10px;margin:11px 0;font-size:13px;cursor:pointer}
+.data input{width:16px;height:16px}
+.data label>small{margin-left:auto;font:12px var(--mono)}
+.data #location{background:var(--inset);padding:8px 12px;border-radius:6px;flex:1;user-select:text;white-space:nowrap;overflow:auto;font:12px var(--mono)}
+#sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+#sizes div,.hotkey kbd{font-size:11px;color:var(--dim);padding:8px;background:var(--inset);border:1px solid var(--border);border-radius:5px}
+#sizes b{display:block;color:var(--text);font:600 12px var(--mono);margin-top:5px}
+.data #saved{font-size:12px;user-select:text;overflow-wrap:anywhere;color:var(--green)}
+.data button.primary{min-height:37px;font-size:13px}
+.data .row:has([data-do=archive]){justify-content:flex-start}
+.data .choice,.manifest,#preview{background:var(--inset);border:1px solid var(--border);border-radius:7px;padding:9px 12px}
+#preview{font-size:12px;overflow-wrap:anywhere;border-color:#61afef55}
+#preview p{margin:2px 0;font-size:11px}
+.data .choice:has(:checked){background:#e5c07b14;border-color:#e5c07b88;color:var(--gold)}
+.data .choice:has(#replace:checked){border-color:var(--red);color:var(--red)}
+.data .choice small{display:block;margin-top:3px}
+.help{padding:10px 14px;border-radius:6px;background:var(--inset);border-left:3px solid var(--color);margin-top:10px}
+.help b{color:var(--color);font-size:13px}
+.help p{font-size:12px;color:#a5aebe;margin-top:4px}
+.hotkey{display:flex;gap:18px;font-size:12px;margin:7px 0;align-items:center}
+.hotkey kbd{color:var(--gold);font:600 12px var(--mono);width:152px;padding:6px;text-align:center}
+@media(max-width:1199px){.data{grid-template-columns:1fr 1fr;gap:10px;padding:10px}.data .card{padding:12px}.hotkey{gap:10px}.hotkey kbd{width:124px}#sizes{grid-template-columns:1fr 1fr}}

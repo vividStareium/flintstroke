@@ -1,0 +1,154 @@
+header:has(> .brand) {
+  background: #181a20;
+  border-bottom-color: #2a2f3a;
+  --gold: #e8b85c;
+}
+header > .brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  white-space: nowrap;
+  color: #f2f4f8;
+  font:
+    700 15px/18px 'Microsoft YaHei UI',
+    'Segoe UI',
+    sans-serif;
+}
+header > .brand img {
+  flex: none;
+  display: block;
+  pointer-events: none;
+}
+:root:not(:lang(zh)) {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+html:not(:lang(zh)) header > .brand {
+  font-family: 'Segoe UI', sans-serif;
+}
+header .language-switch,
+#tour .actions button.language-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 66px;
+  min-width: 66px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  background: #1f242c;
+  border: 1px solid #303744;
+  border-radius: 6px;
+  color: #c8d1df;
+  font:
+    500 12px 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+.language-switch svg {
+  color: #8c98ab;
+}
+.language-switch:hover svg {
+  color: #bcc6d6;
+}
+header .language-switch:hover,
+#tour .actions button.language-switch:hover {
+  background: #272d36;
+  border-color: #465166;
+  color: #e5e8ef;
+}
+header .language-switch:active,
+#tour .actions button.language-switch:active {
+  background: #303743;
+}
+header .language-switch:focus-visible {
+  outline: 2px solid #e8b85c;
+  outline-offset: 2px;
+}
+#tour .actions button.language-switch:focus-visible {
+  outline: 2px solid #a5d6ff;
+  outline-offset: -3px;
+}
+header button.language-switch[aria-expanded='true'],
+#tour .actions button.language-switch[aria-expanded='true'] {
+  background: #2a303a;
+  color: #eef1f7;
+  border-color: #957741;
+}
+.language-switch[aria-expanded='true'] svg {
+  color: #e8b85c;
+}
+.language-switch[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+#language-menu {
+  position: fixed;
+  z-index: 60;
+  width: 168px;
+  max-height: min(320px, 70vh);
+  padding: 4px;
+  display: grid;
+  gap: 2px;
+  overflow: auto;
+  box-sizing: border-box;
+  background: #1c2027;
+  border: 1px solid #3b4351;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px #080c1266;
+  -webkit-app-region: no-drag;
+  scrollbar-width: thin;
+}
+#language-menu button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 8px 0 6px;
+  text-align: left;
+  color: #c0c7d3;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font:
+    13px/18px 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  outline: none;
+}
+#language-menu button::before {
+  content: '';
+  color: #e8b85c;
+}
+#language-menu button span {
+  color: #8c99ae;
+  font-size: 11px;
+}
+#language-menu button:hover,
+#language-menu button:focus-visible {
+  background: #2b333f;
+  color: #f2f4f8;
+}
+#language-menu button:focus-visible {
+  outline: 1px solid #a5d6ff;
+  outline-offset: -2px;
+}
+#language-menu button[aria-checked='true'] {
+  border-color: #e8b85c55;
+  color: #f2f4f8;
+  background: #e8b85c1c;
+  font-weight: 600;
+}
+#language-menu button[aria-checked='true'] span {
+  color: #e8b85c;
+}
+#language-menu button[aria-checked='true']::before {
+  content: '✓';
+}

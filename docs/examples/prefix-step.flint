@@ -1,0 +1,17 @@
+{
+  "format": "flintstroke",
+  "version": 1,
+  "language": "cpp",
+  "from": 2,
+  "to": 4,
+  "source": "for (int i = 0; i < n; ++i) {\n    prefix[i + 1] = prefix[i] + a[i];\n}",
+  "options": {
+    "layout": "ghost",
+    "mode": "copy",
+    "feedback": "live",
+    "loose": false,
+    "follow": true,
+    "highlight": true,
+    "dim": true
+  }
+}

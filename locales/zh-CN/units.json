@@ -1,0 +1,14 @@
+{
+  "lines_other": "{{count}} 行",
+  "chars_other": "{{count}} 字",
+  "characters_other": "{{count}} 字符",
+  "runs_other": "{{count}} 次训练",
+  "times_other": "{{count}} 次",
+  "templates_other": "{{count}} 份模板",
+  "samples_other": "{{count}} 份初始基准",
+  "tasks_other": "{{count}} 题",
+  "items_other": "{{count}} 份",
+  "coverage_other": "覆盖 {{count}} 种操作",
+  "lastSeen_other": "模板距上次 {{count}} 天",
+  "edits_other": "编辑 {{count}} 次"
+}

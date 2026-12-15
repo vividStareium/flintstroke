@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="zz-flame" x1="47" y1="7" x2="46" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2723B"/>
+      <stop offset="58%" stop-color="#E55538"/>
+      <stop offset="100%" stop-color="#D9452E"/>
+    </linearGradient>
+  </defs>
+  <path d="M 10 17 L 28 35 L 10 53 L 4 47 L 16 35 L 4 23 Z" fill="#E8B85C"/>
+  <path fill-rule="evenodd" d="M 49.5 7 C 54 17 59.8 26 59.5 36 C 59.3 44.5 58.6 53 55.2 53 L 36.2 53 C 33.8 53 33.8 47.5 33.8 41 C 33.8 29 45.5 22 49.5 7 Z M 48 24 C 44.2 29.5 41.2 34.5 41.2 39.5 C 41.2 43 42.2 45 44.2 45 L 49.8 45 C 51.8 45 52.6 43 52.4 39 C 52.1 33.5 50.6 29 48 24 Z" fill="url(#zz-flame)"/>
+</svg>

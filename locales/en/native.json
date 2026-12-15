@@ -1,0 +1,19 @@
+{
+  "operationFailed": "Local operation failed. Check the file and folder permissions.",
+  "backup": "Offline backup",
+  "replay": "Replay events",
+  "reselect": "Select the backup again.",
+  "operation": "Invalid operation.",
+  "invalidTemplate": "Invalid template.",
+  "versionExists": "This version already exists. Save again.",
+  "invalidPreference": "Unknown setting.",
+  "pinnedLimit": "Favorite replays exceed this limit. Remove some from Favorites first.",
+  "invalidHistory": "Invalid history action.",
+  "invalidBackup": "Invalid backup. No data was written.",
+  "unsupported": "Unsupported backup version or file type.",
+  "corrupt": "Replay is damaged or incomplete.",
+  "checksum": "Verification failed. Choose a complete backup.",
+  "noTemplates": "There are no templates to export.",
+  "conflict": "Two templates share an ID and version but have different code. Back up each copy separately before merging.",
+  "capacity": "Increase the replay limit or remove unstarred replays first."
+}

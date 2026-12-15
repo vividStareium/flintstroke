@@ -1,0 +1,19 @@
+{
+  "operationFailed": "本地操作失败，请检查文件和目录权限。",
+  "backup": "离线 ZIP",
+  "replay": "事件回放",
+  "reselect": "请重新选择要导入的文件",
+  "operation": "无效的操作",
+  "invalidTemplate": "模板无效",
+  "versionExists": "该版本已经存在，请重新保存",
+  "invalidPreference": "设置不存在",
+  "pinnedLimit": "收藏的回放超过此容量，请先取消部分收藏",
+  "invalidHistory": "无效的历史操作",
+  "invalidBackup": "备份格式不正确，未写入数据",
+  "unsupported": "不支持的备份版本或文件类型",
+  "corrupt": "回放损坏或长度不符",
+  "checksum": "无法校验备份，请选择完整的备份包",
+  "noTemplates": "没有可导出的模板",
+  "conflict": "存在同 ID 同版本但正文不同的模板，无法无损合并。请先分别保存备份。",
+  "capacity": "容量不足，请先提高回放上限或清理非收藏回放"
+}

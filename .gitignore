@@ -1,0 +1,23 @@
+node_modules/
+dist/
+release/
+test-results/
+.test-cache/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Local profiles, backups and developer-specific verification output
+*.db
+*.db-*
+*.bak
+ui-language.txt*
+Flintstroke-*.zip
+Flintstroke-*.json
+.env
+.env.*
+/docs/verification/
+/docs/design/
+/docs/superpowers/
+*.flint
+!docs/examples/*.flint
